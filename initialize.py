@@ -160,3 +160,33 @@ def initialize_agent_executor():
         early_stopping_method="generate",
         handle_parsing_errors=True
     )
+
+    tools = [
+    # 既存のToolはそのまま
+    Tool(
+        name=ct.SEARCH_COMPANY_INFO_TOOL_NAME,
+        func=utils.run_company_doc_chain,
+        description=ct.SEARCH_COMPANY_INFO_TOOL_DESCRIPTION
+    ),
+    Tool(
+        name=ct.SEARCH_SERVICE_INFO_TOOL_NAME,
+        func=utils.run_service_doc_chain,
+        description=ct.SEARCH_SERVICE_INFO_TOOL_DESCRIPTION
+    ),
+    Tool(
+        name=ct.SEARCH_CUSTOMER_COMMUNICATION_INFO_TOOL_NAME,
+        func=utils.run_customer_doc_chain,
+        description=ct.SEARCH_CUSTOMER_COMMUNICATION_INFO_TOOL_DESCRIPTION
+    ),
+    Tool(
+        name=ct.SEARCH_WEB_INFO_TOOL_NAME,
+        func=search.run,
+        description=ct.SEARCH_WEB_INFO_TOOL_DESCRIPTION
+    ),
+    # ↓ここから追加
+    Tool(
+        name=ct.SEARCH_ALL_DOCS_TOOL_NAME,
+        func=utils.run_all_doc_chain,
+        description=ct.SEARCH_ALL_DOCS_TOOL_DESCRIPTION
+    )
+]
